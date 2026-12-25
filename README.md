@@ -15,6 +15,7 @@ Akon, M. N. (2026). *Mariculture potential of Pacific white shrimp Litopenaeus v
 | Path | Content |
 |---|---|
 | `index.html` | The page |
+| `Akon-2026-thesis.ris` | The citation, for Mendeley, Zotero and EndNote |
 | `assets` | Style and scripts |
 | `images` | Photographs from the fieldwork, engraved plate, charts |
 | `fonts` | Libre Baskerville and Montserrat, SIL Open Font License 1.1 (`fonts/OFL.txt`) |
