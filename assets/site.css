@@ -136,12 +136,12 @@ html.menu-open{overflow:hidden}
 .stop:hover,.now .stop{color:#fff;text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:.3em}
 .e .stop{left:8px;top:-21.5px;text-align:left}.e .ring{left:-15.5px}
 .w .stop{right:8px;top:-21.5px;text-align:right}.w .ring{right:-15.5px}
-.low .stop{top:12px}.low .ring{top:-19.5px}
-.up .stop{top:-52px;left:2px}.up .ring{top:44.5px;left:-9.5px}
+/* the label stands high enough for the shrimp to pass below it */
+.up .stop{top:-62px;left:2px}.up .ring{top:54.5px;left:-9.5px}
 .big .stop{padding-top:0;font-size:1.05rem;font-weight:600}
 .big .stop b{font-size:1.75rem}
 .big .ring{top:18px}.big .stop{top:-25.5px}
-.chart-title{position:absolute;text-wrap:balance;left:calc(var(--k)*230);bottom:44px;width:calc(var(--k)*330);min-width:11.5rem;max-width:20rem;color:var(--pale);font:500 .95rem/1.5 var(--sans)}
+.chart-title{position:absolute;text-wrap:balance;left:max(96px,calc(50% - 524px));bottom:38px;width:calc(var(--k)*330);min-width:11.5rem;max-width:20rem;color:var(--pale);font:500 .95rem/1.5 var(--sans)}
 .chart-title em{display:block;margin-bottom:5px;color:var(--light);font:italic 400 1.22rem/1.32 var(--serif)}
 .tale{display:none}
 .story{position:absolute;z-index:6;width:322px;padding:17px 20px 18px;border-top:3px solid var(--coral);background:#fff;color:var(--ink);box-shadow:0 18px 40px -18px rgba(3,14,28,.7);visibility:hidden;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s,visibility 0s .25s}
@@ -187,8 +187,34 @@ h3{font:700 1.42rem/1.32 var(--serif);letter-spacing:-.005em}
 .read p:not(.lede){margin-top:16px}
 section{position:relative}
 
-/* why: three branches of the thread, one for each aim */
+/* why: bagda and the white shrimp in one square metre of pond, then three branches of the thread, one for each aim */
 .intro{padding:96px 0 0;scroll-margin-top:-64px}
+.why{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 clamp(48px,6vw,76px)}
+.metre{margin-top:12px}
+.ponds{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(12px,1.6vw,22px);margin-top:16px}
+.pond{display:flex;flex-direction:column;justify-content:space-between}
+.pond p{font:400 .88rem/1.45 var(--sans);color:var(--pale);text-wrap:balance}
+.nb{white-space:nowrap}
+.pond b{display:block;margin-bottom:2px;color:var(--light);font:400 1.1rem/1.35 var(--serif)}
+.tank{position:relative;margin-top:10px;aspect-ratio:1;touch-action:pan-y}
+.tank svg{display:block;width:100%;height:100%;overflow:visible}
+.tank canvas{position:absolute;left:3.875%;top:3.875%;width:92.251%;height:92.251%}
+.wt{fill:#113556}
+.wv{fill:none;stroke:var(--sea);stroke-opacity:.2;stroke-width:3.4}
+.fr{fill:none;stroke:var(--light);stroke-width:1;vector-effect:non-scaling-stroke}
+.cm{fill:none;stroke:var(--light);stroke-width:20;stroke-dasharray:100 100}
+.pl{fill:var(--light)}
+.pl.more{fill:#7FB0CB;fill-opacity:.8}
+.metre.live .pl{display:none}
+.if-live{display:none}
+.live .if-live{display:inline}
+.versus{width:100%;margin-top:10px;border-collapse:collapse;table-layout:fixed}
+.versus tr+tr{border-top:1px solid rgba(169,211,228,.28)}
+.versus td{padding:9px 0;color:var(--light);font:400 1.14rem/1.35 var(--serif);white-space:nowrap}
+.versus td:last-child{text-align:right}
+.versus .one{width:28%}
+.versus th{padding:9px 4px;color:var(--pale);font:500 .92rem/1.35 var(--sans);text-align:center;text-wrap:balance}
+.metre figcaption{margin-top:12px;color:var(--pale);font:400 .88rem/1.6 var(--sans)}
 .aims{margin-top:64px}
 .aims ul{display:grid;grid-template-columns:repeat(3,1fr);gap:0 44px;margin-top:104px}
 .aims li{position:relative;padding-left:34px;font:500 1.06rem/1.6 var(--sans)}
@@ -440,6 +466,7 @@ html:not(.js) .who{display:none}
 #results{padding-bottom:110px}
 .thesis{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px}
 .thesis .btns{margin-top:26px}
+.thesis .cite+.btns{margin-top:0}
 .thesis h3{margin-top:46px}
 .thesis>div:last-child h3{margin-top:12px}
 .cite{margin:12px 0 20px;padding-left:20px;border-left:3px solid var(--coral);font:400 1.02rem/1.7 var(--serif)}
@@ -501,6 +528,8 @@ html.lb-open{overflow:hidden}
   .st .art{position:static;margin:0 auto;transform:none;max-width:118px;height:auto}
   .st h3{font-size:1.22rem}
   .st .time,.st p:not(.time){font-size:.98rem}
+  .why{display:block}
+  .metre{max-width:36rem;margin-top:52px}
   .aims ul{grid-template-columns:1fr;gap:20px;margin-top:22px}
   .aims{margin-top:48px}
   .plate-in{margin:0 -6px}
@@ -537,6 +566,9 @@ html.lb-open{overflow:hidden}
   body{font-size:.98rem;line-height:1.68}
   .intro{padding-top:70px}
   .facts,.systems,.theme ul{grid-template-columns:minmax(0,1fr)}
+  .theme li.off,.theme:not(:has(li:not(.off))){display:none}
+  .pond b{font-size:1rem}
+  .versus td{font-size:1.08rem}
   .sal-say{min-height:6.8em}
   .switch{width:100%}.switch button{flex:1}
   .strip img{height:min(300px,48vh,62cqw)}
@@ -575,11 +607,20 @@ html.lb-open{overflow:hidden}
   .stops .stop{position:static;padding:0;font-size:1rem;font-weight:500;white-space:normal;text-align:left}
   .stop b,.big .stop b{display:inline;color:var(--navy);font-size:1rem}
   .tale{display:block;font:400 1rem/1.5 var(--sans)}
+  .why{display:block}
+  .metre{width:100mm;margin:12pt auto 0;break-inside:avoid}
+  .ponds{gap:0 6mm;margin-top:5pt}
+  .pond b,.versus td{color:var(--navy)}
+  .tank canvas,.if-live{display:none!important}
+  .metre.live .pl{display:inline}
+  .wt{fill:#E3EEF5}.fr,.cm{stroke:var(--navy)}.pl{fill:var(--navy)}.pl.more{fill:#5B9CC4;fill-opacity:1}
+  .versus tr+tr{border-top-color:#B9C6D1}
+  .versus td,.versus th{padding:2pt 0}
   .aims{margin-top:14pt}
   .aims ul{display:block;margin-top:6pt}
   .aims li{margin-top:4pt;padding-left:22px;font-size:1rem}
   .aims li::before{width:11px;height:11px;border-width:2px}
-  .plate-in{width:125mm;margin:0 auto}
+  .plate-in{width:125mm;margin:0 auto;break-inside:avoid}
   .ink .s.on{fill:var(--navy)}.feel.on path{stroke:var(--navy);stroke-width:1.5}
   .parts{position:static;width:auto;columns:2;column-gap:10mm;margin-top:8pt}
   .part{display:block;break-inside:avoid;margin-bottom:8pt}
@@ -588,7 +629,7 @@ html.lb-open{overflow:hidden}
   .aims,.facts,.sal,.systems li,.st,.steps li,.theme li,.strip li,.coast{break-inside:avoid}
   .sal{margin-top:20pt}
   .sal-plot{margin-top:10pt}
-  .sal-track b,.sal-grid i,.wa,.num,.land,.coast-in img{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sal-track b,.sal-grid i,.wa,.wt,.num,.land,.coast-in img{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .life{margin-top:8pt}
   .stages{display:block;padding:0}
   .st{position:static;display:grid;grid-template-columns:27mm 1fr;gap:0 6mm;align-items:center;padding:5pt 0}

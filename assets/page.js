@@ -208,6 +208,66 @@ const NS = 'http://www.w3.org/2000/svg', hooks = window.SEA_HOOKS = window.SEA_H
 const press = (list, on) => list.forEach(b => b.setAttribute('aria-pressed', b === on));
 const seen = (e, f) => { if (!e) return; if ('IntersectionObserver' in window) new IntersectionObserver(x => f(x[x.length - 1].isIntersecting), { rootMargin: '80px 0px' }).observe(e); else f(true); };
 
+/* ------------------------------------------------------------------ one square metre of pond: the postlarvae swim about their places
+   and dart away, tail first, from a finger. 1 unit = 1 mm. The start positions are read from the still drawing. */
+const metre = $('.metre');
+if (metre && !quiet) {
+  const LEN = 58, TAU = 2 * Math.PI, rnd = (a, b) => a + Math.random() * (b - a);
+  const tanks = $$('.tank', metre).map(box => {
+    const c = d.createElement('canvas'), fry = [];
+    for (const p of $$('.pl', box)) {
+      const v = p.getAttribute('d').match(/-?\d+/g).map(Number), few = !p.classList.contains('more');
+      for (let i = 0; i < v.length; i += 10) { const x = v[i] + v[i + 4] / 2, y = v[i + 1] + v[i + 5] / 2;
+        fry.push({ few, hx: x, hy: y, x, y, vx: 0, vy: 0, a: Math.atan2(v[i + 5], v[i + 4]), b: 0, p: rnd(0, TAU), q: rnd(0, TAU), r: rnd(.2, .42), go: rnd(0, 7), beat: rnd(0, TAU), fear: 0 }); }
+    }
+    box.append(c);
+    const t = { box, c, x: c.getContext('2d'), fry, m: null };
+    const at = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 1000, (e.clientY - r.top) / r.height * 1000]; };
+    const scare = (x, y, R, v) => { for (const f of fry) { const dx = f.x - x, dy = f.y - y, l = Math.hypot(dx, dy) || 1; if (l < R) { const s = v * (1 - l / R); f.vx += dx / l * s; f.vy += dy / l * s; f.fear = Math.min(1, f.fear + s / 420); } } };
+    box.addEventListener('pointermove', e => { const [x, y] = at(e), w = t.m || [x, y]; scare(x, y, 150, Math.min(260, 40 + 2.2 * Math.hypot(x - w[0], y - w[1]))); t.m = [x, y]; }, { passive: true });
+    box.addEventListener('pointerdown', e => scare(...at(e), 330, 900), { passive: true });
+    box.addEventListener('pointerleave', () => { t.m = null; });
+    return t;
+  });
+  const size = () => { for (const t of tanks) { const w = Math.round(t.box.clientWidth * .92251 * Math.min(devicePixelRatio || 1, 2)); if (w && t.c.width !== w) t.c.width = t.c.height = w; } };
+  const move = (f, T, dt) => {
+    f.go -= dt; f.fear *= Math.exp(-dt * 1.7);
+    if (f.go < 0) { f.go = rnd(2.5, 9); f.vx += Math.cos(f.a) * 62; f.vy += Math.sin(f.a) * 62; }                /* now and then a short dart ahead */
+    const tx = f.hx + 24 * Math.sin(T * f.r + f.p), ty = f.hy + 24 * Math.cos(T * f.r * .83 + f.q), k = 1.5 * (1 - .8 * f.fear);
+    f.vx += ((tx - f.x) * k - f.vx * 2.1) * dt; f.vy += ((ty - f.y) * k - f.vy * 2.1) * dt;
+    f.x += f.vx * dt; f.y += f.vy * dt;
+    if (f.x < 30 || f.x > 970) { f.x = clamp(f.x, 30, 970); f.vx *= -.3; } if (f.y < 30 || f.y > 970) { f.y = clamp(f.y, 30, 970); f.vy *= -.3; }
+    const v = Math.hypot(f.vx, f.vy), back = f.fear > .22, want = Math.atan2(f.vy, f.vx) + (back ? Math.PI : 0);
+    const turn = v < 4 ? 0 : ((want - f.a + Math.PI) % TAU + TAU) % TAU - Math.PI, s = turn * (1 - Math.exp(-dt * (back ? 11 : 2.6)));
+    f.a += s; f.beat += dt * (5 + v * .09);
+    f.b = mix(f.b, clamp(-s / Math.max(dt, .01) * .16, -.5, .5) + .13 * Math.sin(f.beat), 1 - Math.exp(-dt * 9));
+  };
+  const show = t => {
+    const g = t.x, k = t.c.width / 1000; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, t.c.width, t.c.height); g.setTransform(k, 0, 0, k, 0, 0); g.lineCap = 'round';
+    for (const few of [false, true]) {
+      const body = new Path2D(), hair = new Path2D(), eyes = new Path2D();
+      for (const f of t.fry) {
+        if (f.few !== few) continue;
+        const l = LEN * (1 - .26 * Math.min(1, f.fear)), dx = Math.cos(f.a), dy = Math.sin(f.a), o = f.b * l * .5, X = (u, v) => f.x + u * dx - v * dy, Y = (u, v) => f.y + u * dy + v * dx, h = l / 2;
+        body.moveTo(X(-h, o), Y(-h, o)); body.quadraticCurveTo(X(l * .19, 15 - o * .3), Y(l * .19, 15 - o * .3), X(h, 0), Y(h, 0)); body.quadraticCurveTo(X(l * .19, -15 - o * .3), Y(l * .19, -15 - o * .3), X(-h, o), Y(-h, o));
+        const w = 5 * Math.sin(f.beat * .7 + f.p);
+        for (const s of [1, -1]) {
+          hair.moveTo(X(h - 2, 0), Y(h - 2, 0)); hair.quadraticCurveTo(X(h + 13, 4 * s), Y(h + 13, 4 * s), X(h + 25, 13 * s + w), Y(h + 25, 13 * s + w));
+          hair.moveTo(X(-h + 3, o), Y(-h + 3, o)); hair.lineTo(X(-h - 9, o * 1.25 + 6 * s), Y(-h - 9, o * 1.25 + 6 * s));
+          const ex = X(h - 9, 6.4 * s), ey = Y(h - 9, 6.4 * s); eyes.moveTo(ex + 3.3, ey); eyes.arc(ex, ey, 3.3, 0, TAU);
+        }
+      }
+      g.globalAlpha = few ? 1 : .78; g.fillStyle = g.strokeStyle = few ? '#F4F8FB' : '#7FB0CB'; g.fill(body); g.lineWidth = 3.1; g.globalAlpha *= .75; g.stroke(hair); g.globalAlpha = 1; g.fillStyle = '#061426'; g.fill(eyes);
+    }
+  };
+  let on = false;
+  size(); metre.classList.add('live'); tanks.forEach(show);
+  addEventListener('resize', () => { size(); tanks.forEach(show); });
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(() => { size(); tanks.forEach(show); });
+  seen(metre, v => { on = v; if (v) size(); });
+  hooks.push((T, dt) => { if (on && dt) for (const t of tanks) { for (const f of t.fry) move(f, T, dt); show(t); } });
+}
+
 /* ------------------------------------------------------------------ the plate: press a name or the animal itself */
 const plate = $('.plate');
 if (plate) {
